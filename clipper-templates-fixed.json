@@ -1,0 +1,179 @@
+[
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Article (Enhanced)",
+    "behavior": "create",
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+    "path": "Clips/Articles",
+    "context": "{{contentHtml|remove_html:\"script,style,nav,footer,aside,header\"}}",
+    "properties": [
+      { "name": "source", "value": "{{url}}", "type": "text" },
+      { "name": "author", "value": "{{author}}", "type": "text" },
+      { "name": "published", "value": "{{published|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags. Example: [\\\"ai\\\",\\\"productivity\\\"]\"}}", "type": "multitext" },
+      { "name": "category", "value": "{{\"Classify into ONE: Technology, Business, Science, Health, Finance, Design, Politics, Culture, Education, Other. One word.\"}}", "type": "text" },
+      { "name": "status", "value": "unread", "type": "text" }
+    ],
+    "triggers": [],
+    "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> **Author:** {{author}} · **Published:** {{published|date:\"MMM D, YYYY\"}} · [Read Original]({{url}})\n\n---\n\n## 🤖 Summary\n{{\"Write a 4-sentence summary. Sentence 1: core claim. Sentence 2: supporting evidence. Sentence 3: implications. Sentence 4: who this matters to.\"}}\n\n## 🔑 Key Points\n{{\"List exactly 5 key takeaways as a markdown bullet list. Each starts with a strong verb: Shows, Reveals, Argues, Warns, Suggests.\"}}\n\n## ⚡ Action Items\n{{\"3 concrete things a reader could do based on this article. Format: - [ ] item\"}}\n\n## 💬 Best Quote\n{{\"Extract the single most quotable sentence.\"|blockquote}}\n\n---\n\n## 📝 My Notes\n\n> *Your thoughts here...*\n\n---\n\n{{content|markdown|trim}}\n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Bookmark (Smart)",
+    "behavior": "create",
+    "noteNameFormat": "{{title|safe_name}}",
+    "path": "Clips/Bookmarks",
+    "context": "{{description}} {{content|markdown|slice:0,2000}}",
+    "properties": [
+      { "name": "url", "value": "{{url}}", "type": "text" },
+      { "name": "author", "value": "{{author}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 3-5 lowercase tags. No explanations.\"}}", "type": "multitext" },
+      { "name": "type", "value": "{{\"Classify as ONE of: Tool, Article, Resource, Community, Product, Documentation, Other. One word.\"}}", "type": "text" }
+    ],
+    "triggers": [],
+    "noteContentFormat": "# {{title}}\n\n🔗 [{{url}}]({{url}})\n\n**What it is:** {{\"One specific sentence describing what this page is or does.\"}}\n\n**Why saved:** {{\"One sentence on what makes this worth returning to.\"}}\n\n---\n*Saved {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Research Note (Deep)",
+    "behavior": "create",
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Research — {{title|safe_name}}",
+    "path": "Clips/Research",
+    "context": "{{contentHtml|strip_attr|remove_html:\"script,style,nav,footer\"}}",
+    "properties": [
+      { "name": "source", "value": "{{url}}", "type": "text" },
+      { "name": "author", "value": "{{author}}", "type": "text" },
+      { "name": "published", "value": "{{published|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 5-7 lowercase tags.\"}}", "type": "multitext" },
+      { "name": "field", "value": "{{\"What field does this belong to? 1-2 words, lowercase.\"}}", "type": "text" },
+      { "name": "confidence", "value": "{{\"Source credibility: low, medium, or high. One word.\"}}", "type": "text" },
+      { "name": "status", "value": "to-process", "type": "text" }
+    ],
+    "triggers": [],
+    "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> **Author:** {{author}} · **Published:** {{published|date:\"MMM D, YYYY\"}}\n> 🔗 [Link]({{url}}) · **Field:** {{\"field\"}} · **Confidence:** {{\"confidence\"}}\n\n---\n\n## 🧠 Core Argument\n{{\"2 sentences: the central thesis of this content.\"|blockquote}}\n\n## 📊 Evidence & Support\n{{\"4 strongest evidence points or data used. Bullet list.\"}}\n\n## ⚠️ Limitations & Gaps\n{{\"3 weaknesses or things not addressed. Bullet list.\"}}\n\n## 🔄 Counterarguments\n{{\"2 plausible alternative perspectives. Bullet list.\"}}\n\n## 🔗 Related Concepts\n{{\"5 related concepts as Obsidian [[wikilinks]], comma-separated.\"}}\n\n---\n\n## 📌 Key Quotes\n{{\"3 most substantive sentences. Each as a Markdown blockquote.\"}}\n\n---\n\n## 📝 My Analysis\n\n> *Your thoughts...*\n\n## ❓ Open Questions\n\n- \n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "YouTube Video",
+    "behavior": "create",
+    "noteNameFormat": "{{title|safe_name}}",
+    "path": "Clips/Videos",
+    "context": "{{selectorHtml:#description|markdown|trim}}",
+    "properties": [
+      { "name": "url", "value": "{{url}}", "type": "text" },
+      { "name": "channel", "value": "{{author}}", "type": "text" },
+      { "name": "published", "value": "{{published|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 4-6 lowercase tags.\"}}", "type": "multitext" },
+      { "name": "content_type", "value": "{{\"Classify as: Tutorial, Essay, Review, Interview, Documentary, News, Lecture, Other. One word.\"}}", "type": "text" },
+      { "name": "status", "value": "to-watch", "type": "text" }
+    ],
+    "triggers": ["youtube.com/watch"],
+    "noteContentFormat": "# {{title}}\n\n🎬 **Channel:** {{author}} · 📅 {{published|date:\"MMM D, YYYY\"}}\n🔗 [Watch]({{url}})\n\n---\n\n## 🤖 What This Is About\n{{\"3 sentences: what is this video about, who is it for, what will viewer learn?\"}}\n\n## 🗂️ Likely Structure\n{{\"4-6 bullet points outlining the probable chapter breakdown based on title and description.\"}}\n\n## 💡 Key Concepts to Watch For\n{{\"5 specific concepts or terms to pay attention to. Bullet list.\"}}\n\n## ✅ Watch or Skip?\n{{\"One sentence verdict on who should watch this and who can skip.\"|blockquote}}\n\n---\n\n## ✏️ My Notes\n\n> *Notes while watching...*\n\n## ⏱️ Timestamps\n\n- \n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Tool / Product",
+    "behavior": "create",
+    "noteNameFormat": "TOOL — {{title|safe_name}}",
+    "path": "Clips/Tools",
+    "context": "{{contentHtml|remove_html:\"script,style,nav,footer,aside\"}}",
+    "properties": [
+      { "name": "url", "value": "{{url}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 4-6 lowercase category tags.\"}}", "type": "multitext" },
+      { "name": "category", "value": "{{\"Classify as: AI, Productivity, Developer, Design, Marketing, Data, Communication, Finance, Security, Other. One word.\"}}", "type": "text" },
+      { "name": "pricing_model", "value": "{{\"Pricing model: Free, Freemium, Paid, Open-Source, Usage-Based. One word.\"}}", "type": "text" },
+      { "name": "status", "value": "to-evaluate", "type": "text" }
+    ],
+    "triggers": [],
+    "noteContentFormat": "# {{title}}\n\n🔗 [{{url}}]({{url}})\n**Category:** {{\"category\"}} · **Pricing:** {{\"pricing_model\"}}\n\n---\n\n## 🤖 What It Does\n{{\"2-3 sentences: what it does, who it's for, what problem it solves.\"}}\n\n## ✅ Core Use Cases\n{{\"5 specific, concrete use cases. Bullet list.\"}}\n\n## ⚖️ Pros & Cons\n{{\"4 pros and 4 cons. Format:\\n**Pros**\\n- ...\\n**Cons**\\n- ...\"}}\n\n## 💰 Pricing\n{{\"What does free tier include? What do paid tiers add? If not shown, say so.\"}}\n\n## 🔄 Alternatives\n{{\"3 comparable tools. Bullet list with one sentence on how each differs.\"}}\n\n---\n\n## 📝 My Verdict\n\n> *Would I use this?*\n\n**Rating:** /10\n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Reddit Thread",
+    "behavior": "create",
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Reddit — {{title|safe_name}}",
+    "path": "Clips/Community",
+    "context": "{{content|markdown|slice:0,12000|trim}}",
+    "properties": [
+      { "name": "url", "value": "{{url}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags.\"}}", "type": "multitext" },
+      { "name": "thread_type", "value": "{{\"Classify as: Question, Discussion, Recommendation, Showcase, News, Advice, Other. One word.\"}}", "type": "text" }
+    ],
+    "triggers": ["reddit.com/r/"],
+    "noteContentFormat": "# {{title}}\n\n🔗 [Original Thread]({{url}})\n📅 {{date|date:\"MMM D, YYYY\"}} · Type: {{\"thread_type\"}}\n\n---\n\n## 🤖 Summary\n{{\"What is this thread asking or discussing, and what was the overall consensus? 3 sentences.\"|blockquote}}\n\n## 🏆 Best Insights\n{{\"Top 6 most useful pieces of advice or information. Numbered list. Attribute each to a comment where possible.\"}}\n\n## 🔥 Contrarian Takes\n{{\"Up to 3 surprising, controversial, or minority-opinion comments worth noting. Bullet list.\"}}\n\n## 🛠️ Recommendations Made\n{{\"Any specific tools, products, or resources recommended in this thread. Bullet list with context.\"}}\n\n## ⚠️ Warnings Raised\n{{\"Up to 3 important caveats or warnings from commenters. Bullet list.\"}}\n\n---\n\n## 📄 Thread Content\n\n{{content|markdown|slice:0,12000|trim}}\n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Highlight / Selection",
+    "behavior": "create",
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Highlight — {{title|safe_name}}",
+    "path": "Clips/Highlights",
+    "context": "{{selection}}",
+    "properties": [
+      { "name": "source", "value": "{{url}}", "type": "text" },
+      { "name": "author", "value": "{{author}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 3-4 lowercase tags.\"}}", "type": "multitext" }
+    ],
+    "triggers": [],
+    "noteContentFormat": "# {{title}}\n\n> {{selection}}\n\n— [{{author}} via {{title}}]({{url}})\n\n---\n\n**Why this matters:** {{\"In 2 sentences, why is this quote or passage worth saving?\"}}\n\n**My note:** \n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Claude Chat — Full",
+    "behavior": "create",
+    "noteNameFormat": "Claude — {{date|date:\"YYYY-MM-DD HH-mm\"}} — {{\"5-7 word topic summary, no punctuation\"|safe_name}}",
+    "path": "AI Chats/Claude",
+    "context": "{{contentHtml|strip_attr|remove_html:\"script,style,nav,header,footer\"}}",
+    "properties": [
+      { "name": "source", "value": "{{url}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags.\"}}", "type": "multitext" },
+      { "name": "has_thinking", "value": "{{\"Does this conversation contain thinking/reasoning blocks? yes or no.\"}}", "type": "text" },
+      { "name": "has_code", "value": "{{\"Does this conversation contain code blocks? yes or no.\"}}", "type": "text" },
+      { "name": "turn_count", "value": "{{\"How many human+Claude exchange pairs? Number only.\"}}", "type": "text" }
+    ],
+    "triggers": ["claude.ai/chat"],
+    "noteContentFormat": "# {{\"Descriptive title for this Claude conversation, 8 words or fewer.\"}}\n\n> [!info] Session\n> 🤖 [Original Chat]({{url}}) · 📅 {{date|date:\"MMMM D, YYYY\"}}\n> 💬 Turns: {{\"turn_count\"}} · 🧠 Thinking: {{\"has_thinking\"}} · 💻 Code: {{\"has_code\"}}\n\n---\n\n## 📋 TL;DR\n{{\"3-sentence summary: what was asked, how Claude approached it, what the final outcome was.\"|blockquote}}\n\n## 🔑 Key Outputs\n{{\"Top 5 most valuable answers, outputs, or insights from this conversation. Specific bullet points.\"}}\n\n---\n\n## 💬 Conversation\n\n{{\"Reconstruct this Claude AI chat as clean Markdown. Rules: 1) Human messages as '### 👤 Human\\n[content]'. 2) Claude responses as '### 🤖 Claude\\n[content]'. 3) Thinking blocks as '> [!example] 🧠 Thinking\\n> [summarized as bullets]'. 4) Preserve all code blocks with language tags. 5) Preserve all formatting. 6) Do not skip any turns.\"}}\n\n---\n\n## 🔗 Related Concepts\n{{\"6 Obsidian [[wikilinks]] for concepts that came up. Comma-separated.\"}}\n\n## 💡 Follow-up Questions\n{{\"3 smart follow-up questions worth exploring. Format: - [ ] question\"}}\n\n---\n*Clipped from claude.ai · {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Claude — Thinking Blocks",
+    "behavior": "create",
+    "noteNameFormat": "Thinking — {{date|date:\"YYYY-MM-DD\"}} — {{\"5-word topic\"|safe_name}}",
+    "path": "AI Chats/Thinking",
+    "context": "{{contentHtml|strip_attr|remove_html:\"script,style,nav,header,footer\"}}",
+    "properties": [
+      { "name": "source", "value": "{{url}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array including 'thinking' and 'reasoning' plus 3-4 topic tags.\"}}", "type": "multitext" },
+      { "name": "reasoning_quality", "value": "{{\"Rate Claude's reasoning depth: shallow, moderate, or deep. One word.\"}}", "type": "text" }
+    ],
+    "triggers": ["claude.ai/chat"],
+    "noteContentFormat": "# 🧠 Reasoning: {{\"8-word title for the problem Claude was reasoning about.\"}}\n\n> [!info] Source\n> 🔗 [Original Chat]({{url}}) · 📅 {{date|date:\"MMM D, YYYY\"}}\n\n---\n\n## ❓ Problem Being Reasoned About\n{{\"What question or task was Claude thinking through? 2-3 sentences.\"|blockquote}}\n\n---\n\n## 🧠 Thinking Blocks\n\n{{\"Find all thinking/reasoning blocks in this Claude conversation (labeled 'Thinking' or as expandable sections). For each one format as:\\n\\n> [!example] 🧠 Thinking Block [N]\\n> **Initial approach:** [what Claude considered first]\\n> **Key insight:** [main realization]\\n> **Discarded paths:** [approaches rejected]\\n> **Conclusion:** [what Claude decided]\\n\\nIf no explicit blocks, reconstruct from the response and label as '(inferred)'.\"}}\n\n---\n\n## 🔬 Reasoning Patterns Used\n{{\"Which patterns did Claude use? Bullet list with brief explanation: Decomposition, Analogy, Constraint satisfaction, Hypothesis testing, Backtracking, Synthesis.\"}}\n\n## 💎 Most Valuable Insight\n{{\"The single most non-obvious thing Claude figured out. 2-3 sentences.\"|blockquote}}\n\n## ⚠️ Weakest Reasoning\n{{\"Any gaps, leaps, or questionable assumptions? Be specific. If none, say so.\"}}\n\n---\n\n## 📝 My Notes\n\n> *...*\n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  },
+  {
+    "schemaVersion": "0.1.0",
+    "name": "Claude — Code Extract",
+    "behavior": "create",
+    "noteNameFormat": "Code — {{date|date:\"YYYY-MM-DD\"}} — {{\"5-word description of what was coded\"|safe_name}}",
+    "path": "AI Chats/Code",
+    "context": "{{contentHtml|strip_attr|remove_html:\"script,style,nav,header,footer\"}}",
+    "properties": [
+      { "name": "source", "value": "{{url}}", "type": "text" },
+      { "name": "clipped", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+      { "name": "language", "value": "{{\"Programming languages used, comma-separated. e.g. 'Python, SQL'\"}}", "type": "text" },
+      { "name": "tags", "value": "{{\"Return ONLY a JSON array of 4-6 lowercase tags including language and framework names.\"}}", "type": "multitext" },
+      { "name": "complexity", "value": "{{\"Code complexity: simple, moderate, complex, or advanced. One word.\"}}", "type": "text" },
+      { "name": "status", "value": "to-review", "type": "text" }
+    ],
+    "triggers": ["claude.ai/chat"],
+    "noteContentFormat": "# 💻 {{\"8-word title describing what was built or solved.\"}}\n\n> [!info] Session\n> 🔗 [Original Chat]({{url}}) · 📅 {{date|date:\"MMM D, YYYY\"}}\n> **Language:** {{\"language\"}} · **Complexity:** {{\"complexity\"}}\n\n---\n\n## 🎯 What Was Built\n{{\"3 sentences: what was requested, what Claude built, does it solve the problem.\"|blockquote}}\n\n---\n\n## 📦 All Code Blocks\n\n{{\"Extract every code block from this conversation. For each: 1) Header as '### [Language] — [what this does]'. 2) Full code block with language tag. 3) '**What it does:**' line in 1-2 sentences. If multiple iterations, include ALL labeled v1, v2 etc. Preserve all code exactly.\"}}\n\n---\n\n## 🧩 Design Decisions\n{{\"Key architectural or design choices Claude made. Bullet list.\"}}\n\n## ⚠️ Caveats & TODOs\n{{\"Limitations, edge cases, or next steps Claude mentioned. Format: - [ ] item\"}}\n\n## 🔧 How to Use\n{{\"Brief usage guide: requirements, how to run/import, any config needed.\"}}\n\n---\n\n## 📝 My Notes\n\n> *Bugs found, modifications made...*\n\n---\n*Clipped: {{date|date:\"MMMM D, YYYY\"}}*"
+  }
+]
