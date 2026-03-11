@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Automation Idea",
+  "behavior": "create",
+  "noteNameFormat": "AUTOMATION — {{date|date:\"YYYY-MM-DD\"}} — {{\"5-word automation description\"|safe_name}}",
+  "path": "Vectr/Automations/Ideas",
+  "context": "{{content|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-5 lowercase tags including tool names involved.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "complexity",
+      "value": "{{\"Build complexity: simple, moderate, or complex. One word.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tools",
+      "value": "{{\"What automation platforms or tools are involved? Comma-separated.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "idea",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "n8n.io",
+    "make.com/templates",
+    "zapier.com/apps",
+    "pipedream.com",
+    "activepieces.com"
+  ],
+  "noteContentFormat": "# ⚡ {{\"Write an 8-word title for this automation workflow idea.\"}}\n\n🔗 [Source]({{url}}) · 📅 {{time|date:\"MMM D, YYYY\"}}\n**Tools:** {{\"tools\"}} · **Complexity:** {{\"complexity\"}}\n\n---\n\n## 🤖 What This Automation Does\n{{\"3 sentences: what triggers this workflow, what steps it takes, and what the final output is.\"|blockquote}}\n\n## 🗺️ Workflow Steps\n{{\"Break this down as numbered steps: Trigger → Action → Action → Output. Be specific about each step.\"}}\n\n## 💡 How to Adapt for Vectr\n{{\"How could this workflow apply to a pre-owned jewelry resale operation using n8n? What would need to change? 3-4 specific bullet points.\"}}\n\n## 🔧 Build Notes\n{{\"What APIs, credentials, or n8n nodes would be needed to build this? Bullet list.\"}}\n\n## ⚠️ Potential Issues\n{{\"What could break or require special handling in this workflow? Bullet list.\"}}\n\n---\n\n## 📝 My Notes\n\n> *Priority, effort estimate, implementation ideas...*\n\n**Priority:** High / Medium / Low\n**Effort:** hrs\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

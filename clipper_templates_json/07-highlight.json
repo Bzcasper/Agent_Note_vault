@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Highlight",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Highlight — {{title|safe_name}}",
+  "path": "Clips/Highlights",
+  "context": "{{selection}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 3-4 lowercase tags for this highlighted passage.\"}}",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> {{selection}}\n\n— [{{author}} via {{title}}]({{url}})\n\n---\n\n**Why this matters:** {{\"In 2 sentences, why is this passage worth saving and what is the key insight?\"}}\n\n**My note:** \n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

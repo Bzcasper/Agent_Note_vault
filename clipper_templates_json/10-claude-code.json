@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Claude — Code Extract",
+  "behavior": "create",
+  "noteNameFormat": "Code — {{time|date:\"YYYY-MM-DD\"}} — {{\"5-word description of what was coded\"|safe_name}}",
+  "path": "AI Chats/Claude/Code",
+  "context": "{{content|markdown|slice:0,15000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "language",
+      "value": "{{\"What programming languages were used? Comma-separated list.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase tags including language and framework names.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "complexity",
+      "value": "{{\"Rate the code complexity: simple, moderate, complex, or advanced. One word.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "to-review",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "claude.ai/chat/",
+    "claude.ai/project/"
+  ],
+  "noteContentFormat": "# 💻 {{\"8-word title describing what was built or solved.\"}}\n\n> [!info] Session\n> 🔗 [Original Chat]({{url}}) · 📅 {{time|date:\"MMM D, YYYY\"}}\n> **Language:** {{\"language\"}} · **Complexity:** {{\"complexity\"}}\n\n---\n\n## 🎯 What Was Built\n{{\"3 sentences: what was the original request, what did Claude build, and does the final output solve the problem?\"|blockquote}}\n\n---\n\n## 📦 All Code Blocks\n\n{{\"Extract every code block from this conversation. For each one:\\n1. Add a header: ### Language — Brief description of what this code does\\n2. Include the full fenced code block with correct language tag\\n3. Add a line: **What it does:** one or two sentence explanation\\nIf there were multiple iterations or revisions, include ALL versions labeled v1, v2, etc.\\nPreserve all code exactly — never summarize or truncate.\"}}\n\n---\n\n## 🧩 Design Decisions\n{{\"Key architectural or design choices Claude made or explained. Bullet list.\"}}\n\n## ⚠️ Caveats & TODOs\n{{\"Limitations, edge cases, or next steps Claude mentioned. Format: - [ ] item\"}}\n\n## 🔧 How to Use\n{{\"Brief usage guide: what it requires, how to run or import it, any config needed.\"}}\n\n---\n\n## 📝 My Notes\n\n> *Bugs found, modifications made...*\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

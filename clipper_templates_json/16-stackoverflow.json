@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Stack Overflow",
+  "behavior": "create",
+  "noteNameFormat": "SO — {{title|safe_name}}",
+  "path": "Clips/Dev/StackOverflow",
+  "context": "{{selectorHtml:.question, .answer|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "votes",
+      "value": "{{selector:.js-vote-count}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 3-5 lowercase programming or tech tags.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "solved",
+      "value": "{{\"Does this Stack Overflow thread have an accepted answer? yes or no.\"}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "stackoverflow.com/questions/",
+    "stackexchange.com/questions/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [Stack Overflow]({{url}}) · ⬆️ {{selector:.js-vote-count}} votes\n📅 {{time|date:\"MMM D, YYYY\"}} · ✅ Solved: {{\"solved\"}}\n\n---\n\n## ❓ The Problem\n{{\"In 2 sentences, what exactly is the programming problem being asked?\"|blockquote}}\n\n## ✅ Best Solution\n{{\"Summarize the accepted or highest-voted answer in plain English. What does it do and why does it work? 3-4 sentences.\"}}\n\n## 💻 Key Code\n\n{{selectorHtml:.accepted-answer pre, .answer pre|markdown|slice:0,3000|trim}}\n\n## ⚠️ Pitfalls & Edge Cases\n{{\"From the comments and answers, what are the most common mistakes or edge cases to be aware of? Bullet list.\"}}\n\n## 🔄 Alternative Approaches\n{{\"Were any alternative solutions suggested? Up to 3, with one sentence each.\"}}\n\n---\n\n## 📝 My Notes\n\n> *When I would use this, what I changed...*\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Article",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clips/Articles",
+  "context": "{{content|markdown|slice:0,10000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags for this article.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "category",
+      "value": "{{\"One word only — pick the best fit: Technology, Business, Science, Health, Finance, Design, Politics, Culture, Education, or Other.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "unread",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "medium.com",
+    "substack.com",
+    "dev.to",
+    "hackernoon.com",
+    "towardsdatascience.com",
+    "techcrunch.com",
+    "theverge.com",
+    "wired.com",
+    "arstechnica.com",
+    "/blog/",
+    "/articles/",
+    "/posts/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> **Author:** {{author}} · **Published:** {{published|date:\"MMM D, YYYY\"}} · [Read Original]({{url}})\n\n---\n\n## 🤖 Summary\n{{\"Write a 4-sentence summary. Sentence 1: core claim. Sentence 2: supporting evidence. Sentence 3: implications. Sentence 4: who this matters to.\"}}\n\n## 🔑 Key Points\n{{\"List exactly 5 key takeaways as a markdown bullet list. Each starts with a strong verb: Shows, Reveals, Argues, Warns, or Suggests.\"}}\n\n## ⚡ Action Items\n{{\"3 concrete things a reader could act on. Format: - [ ] item\"}}\n\n## 💬 Best Quote\n{{\"The single most quotable sentence from this article.\"|blockquote}}\n\n---\n\n## 📝 My Notes\n\n> *Your thoughts here...*\n\n---\n\n{{content|markdown|trim}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

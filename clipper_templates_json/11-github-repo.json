@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "GitHub Repo",
+  "behavior": "create",
+  "noteNameFormat": "REPO — {{title|safe_name}}",
+  "path": "Clips/Dev/GitHub",
+  "context": "{{selectorHtml:#readme|markdown|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "stars",
+      "value": "{{selector:#repo-stars-counter-star}}",
+      "type": "text"
+    },
+    {
+      "name": "language",
+      "value": "{{selector:[itemprop=programmingLanguage]}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase tags for this GitHub repo.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "status",
+      "value": "to-explore",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "github.com/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [{{url}}]({{url}})\n⭐ **Stars:** {{selector:#repo-stars-counter-star}} · 💻 **Language:** {{selector:[itemprop=programmingLanguage]}}\n\n---\n\n## 🤖 What It Does\n{{\"In 3 sentences: what does this repo do, who is it for, and what problem does it solve?\"}}\n\n## ✅ Key Features\n{{\"The 5 most important features from the README. Bullet list.\"}}\n\n## 🚀 Getting Started\n{{\"Summarize the installation and quickstart steps in 4-6 concrete bullet points.\"}}\n\n## ⚠️ Caveats & Requirements\n{{\"Any known limitations, dependencies, or gotchas? Bullet list. If none found, say so.\"}}\n\n---\n\n## 📄 README\n\n{{selectorHtml:#readme|markdown|trim}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

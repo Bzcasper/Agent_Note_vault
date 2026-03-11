@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Tool / Product",
+  "behavior": "create",
+  "noteNameFormat": "TOOL — {{title|safe_name}}",
+  "path": "Clips/Tools",
+  "context": "{{content|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase category tags for this tool.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "category",
+      "value": "{{\"One word — pick best fit: AI, Productivity, Developer, Design, Marketing, Data, Communication, Finance, Security, or Other.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "pricing",
+      "value": "{{\"One word — pick best fit: Free, Freemium, Paid, Open-Source, or Usage-Based.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "to-evaluate",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "producthunt.com/posts/",
+    "alternativeto.net",
+    "toolify.ai",
+    "futurepedia.io",
+    "npmjs.com/package/",
+    "pypi.org/project/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [{{url}}]({{url}})\n**Category:** {{\"category\"}} · **Pricing:** {{\"pricing\"}}\n\n---\n\n## 🤖 What It Does\n{{\"2-3 sentences: what this tool does, who it is built for, and what problem it solves.\"}}\n\n## ✅ Core Use Cases\n{{\"5 specific, concrete use cases. Bullet list.\"}}\n\n## ⚖️ Pros & Cons\n{{\"4 pros and 4 cons. Use this exact format:\\n**Pros**\\n- item\\n**Cons**\\n- item\"}}\n\n## 💰 Pricing Breakdown\n{{\"What does the free tier include? What do paid tiers add? If not shown on the page, say so.\"}}\n\n## 🔄 Alternatives\n{{\"3 comparable tools. Bullet list, one sentence each on how they differ.\"}}\n\n---\n\n## 📝 My Verdict\n\n> *Would I use this? Why?*\n\n**Rating:** /10\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

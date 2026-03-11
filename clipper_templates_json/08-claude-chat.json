@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Claude Chat — Full",
+  "behavior": "create",
+  "noteNameFormat": "Claude — {{time|date:\"YYYY-MM-DD HH-mm\"}} — {{\"5-7 word topic summary, no punctuation\"|safe_name}}",
+  "path": "AI Chats/Claude/Conversations",
+  "context": "{{content|markdown|slice:0,15000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags for this conversation.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "has_thinking",
+      "value": "{{\"Does this conversation contain thinking or reasoning blocks? Answer yes or no.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "has_code",
+      "value": "{{\"Does this conversation contain code blocks or artifacts? Answer yes or no.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "turns",
+      "value": "{{\"How many human + Claude exchange pairs are in this conversation? Return a number only.\"}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "claude.ai/chat/",
+    "claude.ai/project/"
+  ],
+  "noteContentFormat": "# {{\"Descriptive title for this Claude conversation, 8 words or fewer.\"}}\n\n> [!info] Session\n> 🔗 [Original Chat]({{url}}) · 📅 {{time|date:\"MMMM D, YYYY\"}}\n> 💬 Turns: {{\"turns\"}} · 🧠 Thinking: {{\"has_thinking\"}} · 💻 Code: {{\"has_code\"}}\n\n---\n\n## 📋 TL;DR\n{{\"3-sentence summary: what was asked, how Claude approached it, what the final outcome was.\"|blockquote}}\n\n## 🔑 Key Outputs\n{{\"Top 5 most valuable answers, insights, or outputs from this conversation. Specific bullet points.\"}}\n\n---\n\n## 💬 Conversation\n\n{{\"Reconstruct this Claude AI chat as clean Markdown. Follow these rules exactly:\\n1. Format each human message as: ### 👤 Human\\n[message content]\\n2. Format each Claude response as: ### 🤖 Claude\\n[response content]\\n3. Format any thinking or reasoning blocks as: > [!example] 🧠 Thinking\\n> [bullet point summary of reasoning]\\n4. Preserve all code blocks with their language tags\\n5. Preserve all bold, italic, and list formatting\\n6. Do not skip any turns\\n7. Do not add commentary between turns\"}}\n\n---\n\n## 🔗 Related Concepts\n{{\"6 Obsidian [[wikilinks]] for concepts that came up. Comma-separated.\"}}\n\n## 💡 Follow-up Questions\n{{\"3 smart follow-up questions worth exploring next. Format: - [ ] question\"}}\n\n---\n*Clipped from claude.ai · {{time|date:\"MMMM D, YYYY\"}}*"
+}

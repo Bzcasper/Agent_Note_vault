@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Research Note",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Research — {{title|safe_name}}",
+  "path": "Clips/Research",
+  "context": "{{content|markdown|slice:0,10000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 5-7 lowercase academic or topic tags.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "field",
+      "value": "{{\"What academic or professional field does this belong to? 1-3 words, lowercase.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "confidence",
+      "value": "{{\"Source credibility based on writing quality, citations, author credentials. One word: low, medium, or high.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "to-process",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "arxiv.org",
+    "scholar.google.com",
+    "pubmed.ncbi.nlm.nih.gov",
+    "semanticscholar.org",
+    "jstor.org",
+    "researchgate.net",
+    "nature.com",
+    "science.org",
+    "ncbi.nlm.nih.gov",
+    "ssrn.com",
+    "doi.org"
+  ],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> **Author:** {{author}} · **Published:** {{published|date:\"MMM D, YYYY\"}}\n> 🔗 [Link]({{url}}) · **Field:** {{\"field\"}} · **Confidence:** {{\"confidence\"}}\n\n---\n\n## 🧠 Core Argument\n{{\"2 sentences: the central thesis or main argument of this content.\"|blockquote}}\n\n## 📊 Evidence & Support\n{{\"The 4 strongest pieces of evidence, data points, or examples used. Bullet list.\"}}\n\n## ⚠️ Limitations & Gaps\n{{\"3 weaknesses, gaps, or things not addressed. Bullet list.\"}}\n\n## 🔄 Counterarguments\n{{\"2 plausible alternative perspectives to the main argument. Bullet list.\"}}\n\n## 🔗 Related Concepts\n{{\"5 related concepts as Obsidian [[wikilinks]], comma-separated.\"}}\n\n---\n\n## 📌 Key Quotes\n{{\"3 of the most substantive sentences. Each as its own Markdown blockquote.\"}}\n\n---\n\n## 📝 My Analysis\n\n> *Your thoughts here...*\n\n## ❓ Open Questions\n\n- \n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Twitter/X Thread",
+  "behavior": "create",
+  "noteNameFormat": "THREAD — {{date|date:\"YYYY-MM-DD\"}} — {{\"5-word thread topic\"|safe_name}}",
+  "path": "Clips/Social/Twitter",
+  "context": "{{content|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 3-5 lowercase topic tags.\"}}",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [
+    "twitter.com/",
+    "x.com/"
+  ],
+  "noteContentFormat": "# 🧵 {{\"Write a 7-word title summarizing what this Twitter or X thread is about.\"}}\n\n👤 **Author:** {{author}}\n🔗 [Original Thread]({{url}})\n📅 {{time|date:\"MMM D, YYYY\"}}\n\n---\n\n## 🤖 Thread Summary\n{{\"Summarize the main argument or narrative of this thread in 3 sentences.\"|blockquote}}\n\n## 🔑 Key Points\n{{\"The most important ideas from each tweet. Numbered list, one sentence each.\"}}\n\n## 💬 Most Quotable Tweet\n{{\"The single most shareable or insightful tweet in this thread.\"|blockquote}}\n\n## 🔗 Resources Mentioned\n{{\"Any tools, articles, books, or links mentioned. Bullet list. If none, say so.\"}}\n\n---\n\n## 📝 My Notes\n\n> *...*\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

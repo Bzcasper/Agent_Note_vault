@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Claude — Thinking Blocks",
+  "behavior": "create",
+  "noteNameFormat": "Thinking — {{time|date:\"YYYY-MM-DD\"}} — {{\"5-word topic summary\"|safe_name}}",
+  "path": "AI Chats/Claude/Thinking",
+  "context": "{{content|markdown|slice:0,15000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array that includes 'thinking' and 'reasoning' plus 3-4 topic tags.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "depth",
+      "value": "{{\"Rate the depth of Claude's visible reasoning: shallow, moderate, or deep. One word.\"}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "claude.ai/chat/",
+    "claude.ai/project/"
+  ],
+  "noteContentFormat": "# 🧠 Reasoning: {{\"8-word title for the problem Claude was reasoning about.\"}}\n\n> [!info]\n> 🔗 [Original Chat]({{url}}) · 📅 {{time|date:\"MMM D, YYYY\"}} · Depth: {{\"depth\"}}\n\n---\n\n## ❓ Problem Being Reasoned About\n{{\"What question or task was Claude thinking through? 2-3 sentences.\"|blockquote}}\n\n---\n\n## 🧠 Thinking Blocks\n\n{{\"Find all thinking or reasoning sections in this Claude conversation. These appear as sections labeled Thinking or as expandable collapsed blocks. For each thinking block found, format it exactly as:\\n\\n> [!example] 🧠 Thinking Block N\\n> **Initial approach:** what Claude considered first\\n> **Key insight:** the main realization or turning point\\n> **Discarded paths:** approaches Claude rejected and why\\n> **Conclusion:** what Claude decided to do\\n\\nIf no explicit thinking blocks are visible, reconstruct the implicit reasoning from the response and label each block as (inferred).\"}}\n\n---\n\n## 🔬 Reasoning Patterns Used\n{{\"Which reasoning patterns did Claude use? Bullet list with a brief explanation of how each was applied. Patterns to look for: Decomposition, Analogy, Constraint satisfaction, Hypothesis testing, Backtracking, Synthesis.\"}}\n\n## 💎 Most Valuable Insight\n{{\"The single most non-obvious thing Claude figured out during its reasoning. 2-3 sentences.\"|blockquote}}\n\n## ⚠️ Weakest Point in Reasoning\n{{\"Any gaps, leaps of logic, or questionable assumptions? Be specific. If none, say so.\"}}\n\n---\n\n## 📝 My Notes\n\n> *...*\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

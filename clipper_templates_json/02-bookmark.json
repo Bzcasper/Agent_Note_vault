@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Bookmark",
+  "behavior": "create",
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "Clips/Bookmarks",
+  "context": "{{content|markdown|slice:0,2000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 3-5 lowercase tags for this page.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "type",
+      "value": "{{\"One word — pick the best fit: Tool, Article, Resource, Community, Product, Documentation, or Other.\"}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n🔗 [{{url}}]({{url}})\n\n**What it is:** {{\"One specific sentence describing exactly what this page is or does.\"}}\n\n**Why saved:** {{\"One sentence on what makes this worth returning to.\"}}\n\n---\n*Saved {{time|date:\"MMMM D, YYYY\"}}*"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Documentation",
+  "behavior": "create",
+  "noteNameFormat": "DOCS — {{title|safe_name}}",
+  "path": "Clips/Dev/Docs",
+  "context": "{{selectorHtml:main, article|markdown|slice:0,10000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "product",
+      "value": "{{\"What software, library, or API does this documentation belong to? Short name only.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 3-5 lowercase tags for this docs page.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "version",
+      "value": "{{selector:[class*=version]}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "docs.",
+    "/docs/",
+    "readthedocs.io",
+    "gitbook.io",
+    "developer."
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [Docs]({{url}}) · 📦 **Product:** {{\"product\"}} · 🔢 **Version:** {{selector:[class*=version]}}\n\n---\n\n## 🤖 What This Page Covers\n{{\"In 2-3 sentences, what does this documentation page explain or enable you to do?\"|blockquote}}\n\n## ⚡ Quick Reference\n{{\"Extract the most important API methods, config options, or commands from this page. Format as a compact bullet list or mini reference table.\"}}\n\n## 💻 Key Code Examples\n\n{{selectorHtml:pre, code|markdown|slice:0,3000|trim}}\n\n## ⚠️ Gotchas & Notes\n{{\"Any warnings, deprecation notices, version requirements, or tricky behavior mentioned? Bullet list.\"}}\n\n---\n\n## 📄 Full Content\n\n{{selectorHtml:main, article|markdown|slice:0,10000|trim}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Recipe",
+  "behavior": "create",
+  "noteNameFormat": "RECIPE — {{schema:@Recipe:name|safe_name}}",
+  "path": "Clips/Recipes",
+  "context": "{{content|markdown|slice:0,6000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "prep_time",
+      "value": "{{schema:@Recipe:prepTime|replace:\"PT\":\"\"}}",
+      "type": "text"
+    },
+    {
+      "name": "cook_time",
+      "value": "{{schema:@Recipe:cookTime|replace:\"PT\":\"\"}}",
+      "type": "text"
+    },
+    {
+      "name": "servings",
+      "value": "{{schema:@Recipe:recipeYield}}",
+      "type": "text"
+    },
+    {
+      "name": "cuisine",
+      "value": "{{schema:@Recipe:recipeCuisine}}",
+      "type": "text"
+    },
+    {
+      "name": "rating",
+      "value": "{{schema:@Recipe:aggregateRating}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 3-5 lowercase cuisine or diet tags.\"}}",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [
+    "allrecipes.com",
+    "seriouseats.com",
+    "tasty.co",
+    "food52.com",
+    "bonappetit.com",
+    "epicurious.com",
+    "delish.com",
+    "simplyrecipes.com"
+  ],
+  "noteContentFormat": "# {{schema:@Recipe:name}}\n\n🔗 [Original Recipe]({{url}})\n⏱️ **Prep:** {{schema:@Recipe:prepTime|replace:\"PT\":\"\"}} · 🍳 **Cook:** {{schema:@Recipe:cookTime|replace:\"PT\":\"\"}} · 🍽️ **Serves:** {{schema:@Recipe:recipeYield}}\n🌍 **Cuisine:** {{schema:@Recipe:recipeCuisine}} · ⭐ **Rating:** {{schema:@Recipe:aggregateRating}}\n\n---\n\n## 🛒 Ingredients\n\n{{schema:@Recipe:recipeIngredient}}\n\n---\n\n## 👨‍🍳 Instructions\n\n{{schema:@Recipe:recipeInstructions}}\n\n---\n\n## 🤖 Pro Tips & Variations\n{{\"Based on this recipe, list 4 pro tips, smart substitutions, or interesting variations worth knowing. Bullet list.\"}}\n\n## 📝 My Notes\n\n> *Modifications made, how it turned out...*\n\n**Made on:** \n**Rating:** /5\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

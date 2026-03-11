@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Product Hunt",
+  "behavior": "create",
+  "noteNameFormat": "PH — {{title|safe_name}}",
+  "path": "Clips/Tools/ProductHunt",
+  "context": "{{content|markdown|slice:0,6000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-5 lowercase tags for this product.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "pricing",
+      "value": "{{\"One word — pick best fit: Free, Freemium, Paid, Open-Source, or Usage-Based.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "to-evaluate",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "producthunt.com/posts/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [Product Hunt]({{url}}) · 💰 **Pricing:** {{\"pricing\"}}\n\n---\n\n## 🤖 What It Does\n{{\"In 2-3 sentences: what is this product, who is it for, what problem does it solve?\"}}\n\n## ✅ Top Features\n{{\"5 most important features. Bullet list.\"}}\n\n## 💬 What the Community Says\n{{\"Summarize the Product Hunt comments. General sentiment, recurring praise or criticism. 3-4 sentences.\"}}\n\n## 🔄 Alternatives\n{{\"3 comparable tools and how they differ. Bullet list.\"}}\n\n---\n\n## 📝 My Take\n\n> *...*\n\n**Rating:** /10\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

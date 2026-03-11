@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Reddit Thread",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Reddit — {{title|safe_name}}",
+  "path": "Clips/Community/Reddit",
+  "context": "{{content|markdown|slice:0,12000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "thread_type",
+      "value": "{{\"One word — pick best fit: Question, Discussion, Recommendation, Showcase, News, Advice, or Other.\"}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "reddit.com/r/",
+    "reddit.com/r/.*/comments/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [Original Thread]({{url}})\n📅 {{time|date:\"MMM D, YYYY\"}}\n\n---\n\n## 🤖 Summary\n{{\"What is this thread asking or discussing, and what was the overall consensus? 3 sentences.\"|blockquote}}\n\n## 🏆 Best Insights\n{{\"Top 6 most useful, insightful, or highly-upvoted pieces of advice from this thread. Numbered list. Attribute loosely where possible.\"}}\n\n## 🔥 Contrarian Takes\n{{\"Up to 3 surprising, controversial, or minority-opinion comments worth noting. Bullet list.\"}}\n\n## 🛠️ Recommendations Made\n{{\"Any specific tools, products, books, or resources recommended. Bullet list with brief context.\"}}\n\n## ⚠️ Warnings Raised\n{{\"Up to 3 important caveats or warnings from commenters. Bullet list.\"}}\n\n---\n\n## 📄 Thread Content\n\n{{content|markdown|slice:0,12000|trim}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

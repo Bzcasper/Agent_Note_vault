@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Hacker News",
+  "behavior": "create",
+  "noteNameFormat": "HN — {{date|date:\"YYYY-MM-DD\"}} — {{title|safe_name}}",
+  "path": "Clips/Community/HackerNews",
+  "context": "{{selectorHtml:.comment-tree|markdown|slice:0,12000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "points",
+      "value": "{{selector:.score}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-5 lowercase topic tags for this HN discussion.\"}}",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [
+    "news.ycombinator.com/item"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [HN Thread]({{url}}) · ⬆️ {{selector:.score}}\n📅 {{time|date:\"MMM D, YYYY\"}}\n\n---\n\n## 🤖 What This Thread Is About\n{{\"In 2-3 sentences: what is being discussed and what triggered the conversation?\"|blockquote}}\n\n## 🏆 Highest Signal Comments\n{{\"The 6 most insightful or technically rich comments. Numbered list. Attribute each loosely where possible.\"}}\n\n## 🔥 Strongest Disagreements\n{{\"The main points of contention or debate. Up to 3 bullet points.\"}}\n\n## 🛠️ Tools & Resources Mentioned\n{{\"Any specific tools, papers, repos, or links that commenters referenced. Bullet list.\"}}\n\n## 💡 Buried Gems\n{{\"Any lower-visibility but particularly insightful or unique comments worth preserving. Up to 3.\"}}\n\n---\n\n## 📄 Thread\n\n{{selectorHtml:.comment-tree|markdown|slice:0,12000|trim}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

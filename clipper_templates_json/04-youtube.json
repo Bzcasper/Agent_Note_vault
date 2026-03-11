@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "YouTube Video",
+  "behavior": "create",
+  "noteNameFormat": "{{schema:@VideoObject:uploadDate|date:\"YYYY-MM-DD\"}} VIDEO {{schema:@VideoObject:author}} — {{schema:@VideoObject:name|safe_name|trim}}",
+  "path": "Clips/Videos",
+  "context": "{{selectorHtml:.ytd-transcript-segment-list-renderer|first|replace:\"&nbsp;\":\" \"|join|markdown}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{schema:@VideoObject:embedUrl|replace:\"embed/\":\"watch?v=\"}}",
+      "type": "text"
+    },
+    {
+      "name": "channel",
+      "value": "{{schema:@VideoObject:author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{schema:@VideoObject:uploadDate|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "duration",
+      "value": "{{schema:@VideoObject:duration|replace:\"PT\":\"\",\"S\":\"\"}}",
+      "type": "text"
+    },
+    {
+      "name": "thumbnail",
+      "value": "{{schema:@VideoObject:thumbnailUrl|first}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase topic tags for this video.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "type",
+      "value": "{{\"One word — pick best fit: Tutorial, Essay, Review, Interview, Documentary, News, Lecture, or Other.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "to-watch",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "youtube.com/watch",
+    "youtu.be/"
+  ],
+  "noteContentFormat": "# {{schema:@VideoObject:name}}\n\n![thumbnail]({{schema:@VideoObject:thumbnailUrl|first}})\n\n🎬 **Channel:** {{schema:@VideoObject:author}}\n📅 **Published:** {{schema:@VideoObject:uploadDate|date:\"MMM D, YYYY\"}}\n⏱️ **Duration:** {{schema:@VideoObject:duration|replace:\"PT\":\"\",\"S\":\"\"}}\n🔗 [Watch on YouTube]({{schema:@VideoObject:embedUrl|replace:\"embed/\":\"watch?v=\"}})\n\n---\n\n## 🤖 Summary\n{{\"Summarize this video transcript in 4 sentences: core topic, key insight, main takeaway, who benefits from watching.\"}}\n\n## 🔑 Key Points\n{{\"The 7 most important points from this transcript. Bullet list, each a complete sentence.\"}}\n\n## ✅ Watch or Skip?\n{{\"One sentence verdict: who should watch this and who can skip.\"|blockquote}}\n\n## 💬 Best Quote\n{{\"The single most insightful sentence from the transcript.\"|blockquote}}\n\n---\n\n## ✏️ My Notes\n\n> *Notes while watching...*\n\n## ⏱️ Timestamps\n\n- \n\n---\n\n## 📄 Transcript\n\n{{selectorHtml:.ytd-transcript-segment-list-renderer|first|replace:\"&nbsp;\":\" \"|join|markdown}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

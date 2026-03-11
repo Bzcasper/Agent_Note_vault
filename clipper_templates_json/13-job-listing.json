@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Job Listing",
+  "behavior": "create",
+  "noteNameFormat": "JOB — {{schema:@JobPosting:title|safe_name}} at {{schema:@JobPosting:hiringOrganization}}",
+  "path": "Clips/Jobs",
+  "context": "{{content|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "company",
+      "value": "{{schema:@JobPosting:hiringOrganization}}",
+      "type": "text"
+    },
+    {
+      "name": "role",
+      "value": "{{schema:@JobPosting:title}}",
+      "type": "text"
+    },
+    {
+      "name": "location",
+      "value": "{{schema:@JobPosting:jobLocation}}",
+      "type": "text"
+    },
+    {
+      "name": "employment_type",
+      "value": "{{schema:@JobPosting:employmentType}}",
+      "type": "text"
+    },
+    {
+      "name": "posted",
+      "value": "{{schema:@JobPosting:datePosted|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "salary",
+      "value": "{{schema:@JobPosting:baseSalary}}",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "considering",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-5 lowercase tags for this role and industry.\"}}",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [
+    "linkedin.com/jobs/",
+    "greenhouse.io/jobs",
+    "lever.co/",
+    "ashbyhq.com",
+    "jobs.ashbyhq.com",
+    "indeed.com/viewjob",
+    "wellfound.com/jobs"
+  ],
+  "noteContentFormat": "# {{schema:@JobPosting:title}} at {{schema:@JobPosting:hiringOrganization}}\n\n🔗 [Job Posting]({{url}})\n📍 **Location:** {{schema:@JobPosting:jobLocation}}\n💼 **Type:** {{schema:@JobPosting:employmentType}}\n💰 **Salary:** {{schema:@JobPosting:baseSalary}}\n📅 **Posted:** {{schema:@JobPosting:datePosted|date:\"MMM D, YYYY\"}}\n\n---\n\n## 🤖 Role Summary\n{{\"Summarize this job listing in 3 sentences: the role, what you would do day-to-day, and the ideal candidate profile.\"|blockquote}}\n\n## ✅ Must-Have Requirements\n{{\"Extract only the hard requirements from this posting. Bullet list.\"}}\n\n## ⭐ Nice-to-Haves\n{{\"List the preferred or bonus qualifications. Bullet list.\"}}\n\n## 🚩 Red Flags\n{{\"Any vague language, unrealistic expectations, or warning signs in this posting? Bullet list. If none, say so.\"}}\n\n## 💬 How to Tailor My Application\n{{\"Based on the job description, what 3 specific things should I emphasize in my resume or cover letter?\"}}\n\n---\n\n## 📄 Full Description\n\n{{content|markdown|slice:0,8000|trim}}\n\n---\n\n## 📝 My Notes\n\n> *Why I am interested, contacts at company, etc.*\n\n**Decision:** Apply / Pass / Research More\n**Applied on:** \n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}

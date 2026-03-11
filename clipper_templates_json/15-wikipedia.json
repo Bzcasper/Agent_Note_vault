@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Wikipedia",
+  "behavior": "create",
+  "noteNameFormat": "WIKI — {{title|safe_name}}",
+  "path": "Clips/Reference/Wikipedia",
+  "context": "{{selectorHtml:#mw-content-text|markdown|slice:0,10000|trim}}",
+  "properties": [
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{time|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"Return ONLY a JSON array of 4-6 lowercase tags for this Wikipedia article.\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "field",
+      "value": "{{\"What academic or professional field does this article belong to? 1-3 words.\"}}",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "wikipedia.org/wiki/"
+  ],
+  "noteContentFormat": "# {{title}}\n\n🔗 [Wikipedia]({{url}}) · 📅 {{time|date:\"MMM D, YYYY\"}}\n\n---\n\n## 🧠 Plain English Summary\n{{\"Explain this topic in plain English as if talking to a smart non-expert. 4-5 sentences.\"}}\n\n## 🔑 Key Facts\n{{\"The 7 most important facts, dates, or figures from this article. Numbered list.\"}}\n\n## 🔗 How It Connects\n{{\"3 related concepts or fields this topic connects to, and how. Brief bullet list.\"}}\n\n## 💬 Most Interesting Detail\n{{\"The single most surprising or counterintuitive thing mentioned in this article.\"|blockquote}}\n\n---\n\n## 📄 Article Content\n\n{{selectorHtml:#mw-content-text|markdown|slice:0,10000|trim}}\n\n---\n\n## 🔗 Related Obsidian Notes\n{{\"6 [[wikilinks]] for related concepts worth creating notes for. Comma-separated.\"}}\n\n---\n*Clipped: {{time|date:\"MMMM D, YYYY\"}}*"
+}
